@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BADGE Hunter - Medicaid / Medicare Outlier Lane</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --ink: #1c1a16;
+      --muted: #5c564c;
+      --accent: #0f5c4c;
+      --warn: #8a3b12;
+      --card: #fffdf8;
+      --line: #d5cfc2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, #e7f0ea 0%, transparent 40%),
+        linear-gradient(160deg, #f7f2e8, #ebe4d6 55%, #e4ddd0);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    header {
+      padding: 1.5rem 2rem 0.5rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,253,248,0.85);
+      backdrop-filter: blur(6px);
+    }
+    h1 { margin: 0 0 0.25rem; font-size: 1.6rem; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); margin: 0; }
+    .mode {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    main { padding: 1.25rem 2rem 3rem; max-width: 1100px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 0.9rem 1rem;
+    }
+    .stat .n { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+    .stat .l { color: var(--muted); font-size: 0.85rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    th {
+      cursor: pointer;
+      user-select: none;
+      background: #f0ebe1;
+    }
+    th:hover { color: var(--accent); }
+    tr:hover td { background: #f8f4ec; }
+    a { color: var(--accent); }
+    .disclaimer {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--warn);
+      background: #fff8f2;
+      color: var(--warn);
+      font-size: 0.92rem;
+    }
+    .panel {
+      display: none;
+      margin-top: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1rem;
+    }
+    .panel.open { display: block; }
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #1c1a16;
+      color: #f3efe6;
+      padding: 1rem;
+      max-height: 70vh;
+      overflow: auto;
+      font-size: 0.82rem;
+    }
+    .err { color: var(--warn); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BADGE Hunter</h1>
+    <p class="sub">Medicaid / Medicare provider outlier lane - local review only</p>
+    <div class="mode" id="mode">loading...</div>
+  </header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <h2>Survivors</h2>
+    <p class="sub">Click a row to open the case packet. Sort by clicking column headers.</p>
+    <table id="survivors">
+      <thead>
+        <tr>
+          <th data-key="npi">NPI</th>
+          <th data-key="provider_name">Name</th>
+          <th data-key="specialty">Specialty</th>
+          <th data-key="state">State</th>
+          <th data-key="score">Score</th>
+          <th data-key="plausibility">Plausibility</th>
+          <th data-key="total_payment">Payment</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="panel" id="casePanel">
+      <h3 id="caseTitle">Case</h3>
+      <pre id="caseBody"></pre>
+    </div>
+    <div class="disclaimer">
+      This is a statistical outlier dashboard, not proof of fraud. Do not file or contact the government from this tool.
+      Next step is review by a False Claims Act / qui tam attorney.
+    </div>
+  </main>
+  <script>
+    let survivors = [];
+    let sortKey = "score";
+    let sortAsc = false;
+
+    async function loadSummary() {
+      const res = await fetch("/api/summary");
+      if (!res.ok) throw new Error("Failed to load summary");
+      const data = await res.json();
+      document.getElementById("mode").textContent = "Mode: " + data.mode;
+      const stats = [
+        ["Providers scanned", data.providers_scanned],
+        ["Flagged", data.flagged],
+        ["Explained", data.explained],
+        ["Survivors", data.survivors],
+        ["Needs more data", data.needs_more_data],
+      ];
+      document.getElementById("stats").innerHTML = stats.map(([l, n]) =>
+        `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`
+      ).join("");
+      survivors = data.survivor_rows || [];
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.querySelector("#survivors tbody");
+      const rows = [...survivors].sort((a, b) => {
+        const av = a[sortKey], bv = b[sortKey];
+        if (av === bv) return 0;
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        if (typeof av === "number" && typeof bv === "number") {
+          return sortAsc ? av - bv : bv - av;
+        }
+        return sortAsc
+          ? String(av).localeCompare(String(bv))
+          : String(bv).localeCompare(String(av));
+      });
+      tbody.innerHTML = rows.map(r => `
+        <tr data-npi="${r.npi}">
+          <td><a href="#" data-npi="${r.npi}">${r.npi}</a></td>
+          <td>${r.provider_name || ""}</td>
+          <td>${r.specialty || ""}</td>
+          <td>${r.state || ""}</td>
+          <td>${r.score ?? ""}</td>
+          <td>${r.plausibility ?? ""}</td>
+          <td>${r.total_payment ?? ""}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="7">No survivors in this run.</td></tr>`;
+      tbody.querySelectorAll("a[data-npi]").forEach(a => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          openCase(a.dataset.npi);
+        });
+      });
+    }
+
+    async function openCase(npi) {
+      const panel = document.getElementById("casePanel");
+      const body = document.getElementById("caseBody");
+      document.getElementById("caseTitle").textContent = "Case packet: " + npi;
+      body.textContent = "Loading...";
+      panel.classList.add("open");
+      const res = await fetch("/api/case/" + encodeURIComponent(npi));
+      if (!res.ok) {
+        body.textContent = "Case not found or not a survivor.";
+        return;
+      }
+      const data = await res.json();
+      body.textContent = data.markdown || JSON.stringify(data, null, 2);
+    }
+
+    document.querySelectorAll("#survivors th[data-key]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.key;
+        if (sortKey === key) sortAsc = !sortAsc;
+        else { sortKey = key; sortAsc = key === "provider_name" || key === "specialty" || key === "state" || key === "npi"; }
+        renderTable();
+      });
+    });
+
+    loadSummary().catch(err => {
+      document.getElementById("mode").textContent = "Error";
+      document.getElementById("mode").classList.add("err");
+      document.getElementById("stats").innerHTML = `<div class="err">${err.message}. Start the dashboard with a completed run directory.</div>`;
+    });
+  </script>
+</body>
+</html>

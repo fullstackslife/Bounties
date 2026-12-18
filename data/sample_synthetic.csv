@@ -1,0 +1,285 @@
+npi,provider_name,specialty,state,hcpcs,hcpcs_description,beneficiaries,services,units,submitted_charges,total_payment,payment_year,entity_type,taxonomy,practice_address,staff_count,location_count,review_count,synthetic_tag
+1999000001,"SYNTHETIC_IMPOSSIBLE_HOURS, Solo",Internal Medicine,TX,99214,Office/outpatient visit est,200,80000,80000,12000000.0,4800000.0,2022,individual,Internal Medicine,"1 Impossible Way, TX",,,,planted_impossible_hours
+1999000002,"SYNTHETIC_UNITS_PER_BENE, Outlier",Family Practice,CA,99213,Office/outpatient visit est,50,25000,25000,2500000.0,900000.0,2022,individual,Family Practice,"2 Units Ave, CA",,,,planted_units_per_bene
+1999000003,"SYNTHETIC_PEER_OUTLIER, Extreme",Cardiology,FL,99215,Office/outpatient visit est,300,60000,60000,30000000.0,15000000.0,2022,individual,Cardiology,"3 Peer Peak, FL",,,,planted_peer_outlier
+1999000003,"SYNTHETIC_PEER_OUTLIER, Extreme",Cardiology,FL,93000,Electrocardiogram complete,280,40000,40000,2000000.0,800000.0,2022,individual,Cardiology,"3 Peer Peak, FL",,,,planted_peer_outlier
+1999000004,"SYNTHETIC_GROUP_BILLING, Medical Group",Internal Medicine,TX,99214,Office/outpatient visit est,5000,45000,45000,9000000.0,3600000.0,2022,organization,Multi-Specialty Group,"4 Group Campus, TX",40,6,120,planted_group_billing_should_explain
+1999000005,"SYNTHETIC_HIGH_VOLUME_NORMAL, Busy Clinic",Family Practice,OH,99213,Office/outpatient visit est,1200,8000,8000,1200000.0,480000.0,2022,individual,Family Practice,"5 Busy Clinic Rd, OH",3,1,45,planted_high_volume_should_explain
+1999000005,"SYNTHETIC_HIGH_VOLUME_NORMAL, Busy Clinic",Family Practice,OH,G0439,Annual wellness visit subsequent,400,400,400,80000.0,48000.0,2022,individual,Family Practice,"5 Busy Clinic Rd, OH",3,1,45,planted_high_volume_should_explain
+1999000100,"CardioPeer100, Normal",Cardiology,FL,99215,Office/outpatient visit est,243,486,486,56134.15,25515.52,2022,individual,Cardiology,"100 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000101,"CardioPeer101, Normal",Cardiology,FL,99215,Office/outpatient visit est,150,450,450,71597.86,32544.48,2022,individual,Cardiology,"101 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000102,"CardioPeer102, Normal",Cardiology,FL,99215,Office/outpatient visit est,106,636,636,82124.48,37329.31,2022,individual,Cardiology,"102 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000103,"CardioPeer103, Normal",Cardiology,FL,99215,Office/outpatient visit est,188,376,376,43824.83,19920.38,2022,individual,Cardiology,"103 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000104,"CardioPeer104, Normal",Cardiology,FL,99215,Office/outpatient visit est,135,405,405,89577.16,40716.89,2022,individual,Cardiology,"104 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000105,"CardioPeer105, Normal",Cardiology,FL,99215,Office/outpatient visit est,86,516,516,79332.05,36060.02,2022,individual,Cardiology,"105 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000106,"CardioPeer106, Normal",Cardiology,FL,99215,Office/outpatient visit est,246,1476,1476,298586.48,135721.13,2022,individual,Cardiology,"106 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000107,"CardioPeer107, Normal",Cardiology,FL,99215,Office/outpatient visit est,194,1164,1164,199279.08,90581.4,2022,individual,Cardiology,"107 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000108,"CardioPeer108, Normal",Cardiology,FL,99215,Office/outpatient visit est,81,243,243,64052.53,29114.79,2022,individual,Cardiology,"108 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000109,"CardioPeer109, Normal",Cardiology,FL,99215,Office/outpatient visit est,167,668,668,96329.27,43786.03,2022,individual,Cardiology,"109 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000110,"CardioPeer110, Normal",Cardiology,FL,99215,Office/outpatient visit est,166,332,332,43294.16,19679.16,2022,individual,Cardiology,"110 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000111,"CardioPeer111, Normal",Cardiology,FL,99215,Office/outpatient visit est,104,416,416,123322.68,56055.77,2022,individual,Cardiology,"111 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000112,"CardioPeer112, Normal",Cardiology,FL,99215,Office/outpatient visit est,234,936,936,269163.85,122347.21,2022,individual,Cardiology,"112 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000113,"CardioPeer113, Normal",Cardiology,FL,99215,Office/outpatient visit est,197,1182,1182,162479.8,73854.45,2022,individual,Cardiology,"113 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000114,"CardioPeer114, Normal",Cardiology,FL,99215,Office/outpatient visit est,176,352,352,81470.03,37031.83,2022,individual,Cardiology,"114 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000115,"CardioPeer115, Normal",Cardiology,FL,99215,Office/outpatient visit est,240,1440,1440,438911.11,199505.05,2022,individual,Cardiology,"115 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000116,"CardioPeer116, Normal",Cardiology,FL,99215,Office/outpatient visit est,172,1032,1032,157177.2,71444.18,2022,individual,Cardiology,"116 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000117,"CardioPeer117, Normal",Cardiology,FL,99215,Office/outpatient visit est,97,194,194,49562.72,22528.51,2022,individual,Cardiology,"117 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000118,"CardioPeer118, Normal",Cardiology,FL,99215,Office/outpatient visit est,154,308,308,91836.33,41743.79,2022,individual,Cardiology,"118 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000119,"CardioPeer119, Normal",Cardiology,FL,99215,Office/outpatient visit est,105,525,525,89855.95,40843.61,2022,individual,Cardiology,"119 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000120,"CardioPeer120, Normal",Cardiology,FL,99215,Office/outpatient visit est,242,968,968,141118.82,64144.92,2022,individual,Cardiology,"120 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000121,"CardioPeer121, Normal",Cardiology,FL,99215,Office/outpatient visit est,170,510,510,131293.65,59678.93,2022,individual,Cardiology,"121 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000122,"CardioPeer122, Normal",Cardiology,FL,99215,Office/outpatient visit est,245,490,490,119564.32,54347.42,2022,individual,Cardiology,"122 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000123,"CardioPeer123, Normal",Cardiology,FL,99215,Office/outpatient visit est,123,738,738,199561.03,90709.56,2022,individual,Cardiology,"123 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000124,"CardioPeer124, Normal",Cardiology,FL,99215,Office/outpatient visit est,121,605,605,117055.52,53207.05,2022,individual,Cardiology,"124 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000125,"CardioPeer125, Normal",Cardiology,FL,99215,Office/outpatient visit est,243,1458,1458,230823.76,104919.89,2022,individual,Cardiology,"125 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000126,"CardioPeer126, Normal",Cardiology,FL,99215,Office/outpatient visit est,163,326,326,52287.33,23766.97,2022,individual,Cardiology,"126 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000127,"CardioPeer127, Normal",Cardiology,FL,99215,Office/outpatient visit est,88,352,352,69786.2,31721.0,2022,individual,Cardiology,"127 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000128,"CardioPeer128, Normal",Cardiology,FL,99215,Office/outpatient visit est,96,288,288,89536.3,40698.32,2022,individual,Cardiology,"128 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000129,"CardioPeer129, Normal",Cardiology,FL,99215,Office/outpatient visit est,225,900,900,141100.06,64136.39,2022,individual,Cardiology,"129 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000130,"CardioPeer130, Normal",Cardiology,FL,99215,Office/outpatient visit est,207,1035,1035,315292.35,143314.71,2022,individual,Cardiology,"130 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000131,"CardioPeer131, Normal",Cardiology,FL,99215,Office/outpatient visit est,244,1220,1220,172546.73,78430.33,2022,individual,Cardiology,"131 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000132,"CardioPeer132, Normal",Cardiology,FL,99215,Office/outpatient visit est,115,345,345,94494.66,42952.12,2022,individual,Cardiology,"132 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000133,"CardioPeer133, Normal",Cardiology,FL,99215,Office/outpatient visit est,217,868,868,238129.76,108240.8,2022,individual,Cardiology,"133 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000134,"CardioPeer134, Normal",Cardiology,FL,99215,Office/outpatient visit est,189,1134,1134,224382.44,101992.02,2022,individual,Cardiology,"134 Cardio Ln, FL",,,,peer_cloud_cardiology_fl
+1999000200,"FamPeer200, Normal",Family Practice,NY,99213,Office/outpatient visit est,116,694,694,71100.2,35550.1,2022,individual,Family Practice,200 Family Rd,,,,peer_cloud_family
+1999000201,"FamPeer201, Normal",Family Practice,OH,99213,Office/outpatient visit est,83,427,427,71522.18,35761.09,2022,individual,Family Practice,201 Family Rd,,,,peer_cloud_family
+1999000202,"FamPeer202, Normal",Family Practice,CA,99213,Office/outpatient visit est,220,673,673,101786.75,50893.37,2022,individual,Family Practice,202 Family Rd,,,,peer_cloud_family
+1999000203,"FamPeer203, Normal",Family Practice,TX,99213,Office/outpatient visit est,158,606,606,108868.46,54434.23,2022,individual,Family Practice,203 Family Rd,,,,peer_cloud_family
+1999000204,"FamPeer204, Normal",Family Practice,CA,99213,Office/outpatient visit est,201,1108,1108,100864.89,50432.44,2022,individual,Family Practice,204 Family Rd,,,,peer_cloud_family
+1999000205,"FamPeer205, Normal",Family Practice,TX,99213,Office/outpatient visit est,234,1309,1309,206270.91,103135.46,2022,individual,Family Practice,205 Family Rd,,,,peer_cloud_family
+1999000206,"FamPeer206, Normal",Family Practice,CA,99213,Office/outpatient visit est,88,310,310,32312.6,16156.3,2022,individual,Family Practice,206 Family Rd,,,,peer_cloud_family
+1999000207,"FamPeer207, Normal",Family Practice,OH,99213,Office/outpatient visit est,244,1357,1357,154297.7,77148.85,2022,individual,Family Practice,207 Family Rd,,,,peer_cloud_family
+1999000208,"FamPeer208, Normal",Family Practice,TX,99213,Office/outpatient visit est,189,1076,1076,181141.02,90570.51,2022,individual,Family Practice,208 Family Rd,,,,peer_cloud_family
+1999000209,"FamPeer209, Normal",Family Practice,OH,99213,Office/outpatient visit est,275,1302,1302,188539.13,94269.56,2022,individual,Family Practice,209 Family Rd,,,,peer_cloud_family
+1999000210,"FamPeer210, Normal",Family Practice,CA,99213,Office/outpatient visit est,155,801,801,110973.83,55486.92,2022,individual,Family Practice,210 Family Rd,,,,peer_cloud_family
+1999000211,"FamPeer211, Normal",Family Practice,TX,99213,Office/outpatient visit est,213,774,774,71016.75,35508.37,2022,individual,Family Practice,211 Family Rd,,,,peer_cloud_family
+1999000212,"FamPeer212, Normal",Family Practice,OH,99213,Office/outpatient visit est,284,1689,1689,274647.84,137323.92,2022,individual,Family Practice,212 Family Rd,,,,peer_cloud_family
+1999000213,"FamPeer213, Normal",Family Practice,CA,99213,Office/outpatient visit est,74,247,247,34842.34,17421.17,2022,individual,Family Practice,213 Family Rd,,,,peer_cloud_family
+1999000214,"FamPeer214, Normal",Family Practice,OH,99213,Office/outpatient visit est,81,409,409,66847.82,33423.91,2022,individual,Family Practice,214 Family Rd,,,,peer_cloud_family
+1999000215,"FamPeer215, Normal",Family Practice,OH,99213,Office/outpatient visit est,92,442,442,77445.64,38722.82,2022,individual,Family Practice,215 Family Rd,,,,peer_cloud_family
+1999000216,"FamPeer216, Normal",Family Practice,OH,99213,Office/outpatient visit est,127,552,552,79815.59,39907.79,2022,individual,Family Practice,216 Family Rd,,,,peer_cloud_family
+1999000217,"FamPeer217, Normal",Family Practice,OH,99213,Office/outpatient visit est,297,1303,1303,202869.02,101434.51,2022,individual,Family Practice,217 Family Rd,,,,peer_cloud_family
+1999000218,"FamPeer218, Normal",Family Practice,TX,99213,Office/outpatient visit est,242,869,869,156040.63,78020.32,2022,individual,Family Practice,218 Family Rd,,,,peer_cloud_family
+1999000219,"FamPeer219, Normal",Family Practice,OH,99213,Office/outpatient visit est,172,971,971,126845.37,63422.69,2022,individual,Family Practice,219 Family Rd,,,,peer_cloud_family
+1999000220,"FamPeer220, Normal",Family Practice,OH,99213,Office/outpatient visit est,117,318,318,29222.0,14611.0,2022,individual,Family Practice,220 Family Rd,,,,peer_cloud_family
+1999000221,"FamPeer221, Normal",Family Practice,CA,99213,Office/outpatient visit est,210,686,686,66123.11,33061.56,2022,individual,Family Practice,221 Family Rd,,,,peer_cloud_family
+1999000222,"FamPeer222, Normal",Family Practice,TX,99213,Office/outpatient visit est,118,322,322,29890.35,14945.17,2022,individual,Family Practice,222 Family Rd,,,,peer_cloud_family
+1999000223,"FamPeer223, Normal",Family Practice,NY,99213,Office/outpatient visit est,78,335,335,38546.09,19273.04,2022,individual,Family Practice,223 Family Rd,,,,peer_cloud_family
+1999000224,"FamPeer224, Normal",Family Practice,NY,99213,Office/outpatient visit est,114,500,500,77550.87,38775.43,2022,individual,Family Practice,224 Family Rd,,,,peer_cloud_family
+1999000225,"FamPeer225, Normal",Family Practice,OH,99213,Office/outpatient visit est,122,640,640,104111.83,52055.91,2022,individual,Family Practice,225 Family Rd,,,,peer_cloud_family
+1999000226,"FamPeer226, Normal",Family Practice,NY,99213,Office/outpatient visit est,84,238,238,30653.12,15326.56,2022,individual,Family Practice,226 Family Rd,,,,peer_cloud_family
+1999000227,"FamPeer227, Normal",Family Practice,CA,99213,Office/outpatient visit est,165,682,682,106130.68,53065.34,2022,individual,Family Practice,227 Family Rd,,,,peer_cloud_family
+1999000228,"FamPeer228, Normal",Family Practice,CA,99213,Office/outpatient visit est,75,293,293,35317.41,17658.7,2022,individual,Family Practice,228 Family Rd,,,,peer_cloud_family
+1999000229,"FamPeer229, Normal",Family Practice,OH,99213,Office/outpatient visit est,123,389,389,53785.36,26892.68,2022,individual,Family Practice,229 Family Rd,,,,peer_cloud_family
+1999000230,"FamPeer230, Normal",Family Practice,CA,99213,Office/outpatient visit est,168,527,527,69372.45,34686.22,2022,individual,Family Practice,230 Family Rd,,,,peer_cloud_family
+1999000231,"FamPeer231, Normal",Family Practice,CA,99213,Office/outpatient visit est,173,921,921,153841.1,76920.55,2022,individual,Family Practice,231 Family Rd,,,,peer_cloud_family
+1999000232,"FamPeer232, Normal",Family Practice,CA,99213,Office/outpatient visit est,72,344,344,47696.6,23848.3,2022,individual,Family Practice,232 Family Rd,,,,peer_cloud_family
+1999000233,"FamPeer233, Normal",Family Practice,OH,99213,Office/outpatient visit est,83,476,476,79198.13,39599.06,2022,individual,Family Practice,233 Family Rd,,,,peer_cloud_family
+1999000234,"FamPeer234, Normal",Family Practice,NY,99213,Office/outpatient visit est,164,688,688,75155.23,37577.62,2022,individual,Family Practice,234 Family Rd,,,,peer_cloud_family
+1999000235,"FamPeer235, Normal",Family Practice,NY,99213,Office/outpatient visit est,291,787,787,97672.67,48836.33,2022,individual,Family Practice,235 Family Rd,,,,peer_cloud_family
+1999000236,"FamPeer236, Normal",Family Practice,TX,99213,Office/outpatient visit est,127,729,729,117122.34,58561.17,2022,individual,Family Practice,236 Family Rd,,,,peer_cloud_family
+1999000237,"FamPeer237, Normal",Family Practice,NY,99213,Office/outpatient visit est,168,829,829,129113.0,64556.5,2022,individual,Family Practice,237 Family Rd,,,,peer_cloud_family
+1999000238,"FamPeer238, Normal",Family Practice,CA,99213,Office/outpatient visit est,99,313,313,34302.63,17151.32,2022,individual,Family Practice,238 Family Rd,,,,peer_cloud_family
+1999000239,"FamPeer239, Normal",Family Practice,TX,99213,Office/outpatient visit est,208,1055,1055,100737.92,50368.96,2022,individual,Family Practice,239 Family Rd,,,,peer_cloud_family
+1999000240,"FamPeer240, Normal",Family Practice,OH,99213,Office/outpatient visit est,74,197,197,26183.46,13091.73,2022,individual,Family Practice,240 Family Rd,,,,peer_cloud_family
+1999000241,"FamPeer241, Normal",Family Practice,OH,99213,Office/outpatient visit est,74,433,433,42091.94,21045.97,2022,individual,Family Practice,241 Family Rd,,,,peer_cloud_family
+1999000242,"FamPeer242, Normal",Family Practice,OH,99213,Office/outpatient visit est,77,352,352,53070.73,26535.37,2022,individual,Family Practice,242 Family Rd,,,,peer_cloud_family
+1999000243,"FamPeer243, Normal",Family Practice,OH,99213,Office/outpatient visit est,163,475,475,80809.78,40404.89,2022,individual,Family Practice,243 Family Rd,,,,peer_cloud_family
+1999000244,"FamPeer244, Normal",Family Practice,NY,99213,Office/outpatient visit est,208,952,952,138748.61,69374.3,2022,individual,Family Practice,244 Family Rd,,,,peer_cloud_family
+1999000300,"IMPeer300, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,218,1072,1072,200618.38,87225.38,2022,individual,Internal Medicine,"300 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000301,"IMPeer301, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,116,350,350,74842.06,32540.03,2022,individual,Internal Medicine,"301 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000302,"IMPeer302, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,111,369,369,49099.58,21347.65,2022,individual,Internal Medicine,"302 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000303,"IMPeer303, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,215,752,752,119291.6,51865.92,2022,individual,Internal Medicine,"303 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000304,"IMPeer304, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,242,1616,1616,187917.42,81703.23,2022,individual,Internal Medicine,"304 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000305,"IMPeer305, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,209,1461,1461,368845.97,160367.81,2022,individual,Internal Medicine,"305 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000306,"IMPeer306, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,68,318,318,58770.24,25552.28,2022,individual,Internal Medicine,"306 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000307,"IMPeer307, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,83,553,553,130817.27,56877.07,2022,individual,Internal Medicine,"307 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000308,"IMPeer308, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,275,885,885,136580.51,59382.83,2022,individual,Internal Medicine,"308 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000309,"IMPeer309, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,162,999,999,211876.42,92120.18,2022,individual,Internal Medicine,"309 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000310,"IMPeer310, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,206,1425,1425,322591.2,140257.05,2022,individual,Internal Medicine,"310 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000311,"IMPeer311, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,185,377,377,85865.66,37332.9,2022,individual,Internal Medicine,"311 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000312,"IMPeer312, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,126,839,839,108478.45,47164.54,2022,individual,Internal Medicine,"312 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000313,"IMPeer313, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,274,731,731,95709.21,41612.7,2022,individual,Internal Medicine,"313 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000314,"IMPeer314, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,77,439,439,59902.35,26044.5,2022,individual,Internal Medicine,"314 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000315,"IMPeer315, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,122,612,612,130986.65,56950.72,2022,individual,Internal Medicine,"315 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000316,"IMPeer316, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,102,554,554,128916.89,56050.82,2022,individual,Internal Medicine,"316 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000317,"IMPeer317, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,179,795,795,190749.47,82934.55,2022,individual,Internal Medicine,"317 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000318,"IMPeer318, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,266,599,599,121316.22,52746.18,2022,individual,Internal Medicine,"318 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000319,"IMPeer319, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,262,886,886,102323.52,44488.49,2022,individual,Internal Medicine,"319 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000320,"IMPeer320, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,247,655,655,163888.94,71256.06,2022,individual,Internal Medicine,"320 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000321,"IMPeer321, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,91,519,519,99197.46,43129.33,2022,individual,Internal Medicine,"321 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000322,"IMPeer322, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,159,763,763,99524.65,43271.59,2022,individual,Internal Medicine,"322 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000323,"IMPeer323, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,276,1505,1505,204032.08,88709.6,2022,individual,Internal Medicine,"323 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000324,"IMPeer324, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,59,364,364,71120.62,30922.01,2022,individual,Internal Medicine,"324 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000325,"IMPeer325, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,87,360,360,43478.06,18903.5,2022,individual,Internal Medicine,"325 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000326,"IMPeer326, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,143,928,928,208674.61,90728.09,2022,individual,Internal Medicine,"326 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000327,"IMPeer327, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,270,593,593,97475.96,42380.85,2022,individual,Internal Medicine,"327 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000328,"IMPeer328, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,224,727,727,93917.87,40833.86,2022,individual,Internal Medicine,"328 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000329,"IMPeer329, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,249,1195,1195,281673.88,122466.9,2022,individual,Internal Medicine,"329 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000330,"IMPeer330, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,208,1195,1195,290092.71,126127.27,2022,individual,Internal Medicine,"330 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000331,"IMPeer331, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,110,695,695,173552.92,75457.79,2022,individual,Internal Medicine,"331 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000332,"IMPeer332, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,257,741,741,127375.4,55380.61,2022,individual,Internal Medicine,"332 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000333,"IMPeer333, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,95,539,539,86693.62,37692.88,2022,individual,Internal Medicine,"333 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000334,"IMPeer334, Normal",Internal Medicine,TX,99214,Office/outpatient visit est,155,931,931,218078.22,94816.62,2022,individual,Internal Medicine,"334 IM Blvd, TX",,,,peer_cloud_im_tx
+1999000400,"Provider400, Normal",Orthopedic Surgery,OH,99214,Office/outpatient visit est,235,1880,1880,178742.18,81024.18,2022,individual,Orthopedic Surgery,"500 Main St, OH",,,,normal
+1999000401,"Provider401, Normal",Orthopedic Surgery,GA,99204,Office/outpatient visit new,156,468,468,35088.75,19606.0,2022,individual,Orthopedic Surgery,"501 Main St, GA",,,,normal
+1999000401,"Provider401, Normal",Orthopedic Surgery,GA,36415,Routine venipuncture,208,832,832,267923.73,90811.33,2022,individual,Orthopedic Surgery,"501 Main St, GA",,,,normal
+1999000402,"Provider402, Normal",Ophthalmology,PA,36415,Routine venipuncture,209,418,418,60817.48,20577.03,2022,individual,Ophthalmology,"502 Main St, PA",,,,normal
+1999000402,"Provider402, Normal",Ophthalmology,PA,93000,Electrocardiogram complete,131,786,786,174566.32,91964.16,2022,individual,Ophthalmology,"502 Main St, PA",,,,normal
+1999000402,"Provider402, Normal",Ophthalmology,PA,99204,Office/outpatient visit new,95,570,570,110495.79,42616.11,2022,individual,Ophthalmology,"502 Main St, PA",,,,normal
+1999000403,"Provider403, Normal",Dermatology,IL,99214,Office/outpatient visit est,137,548,548,51409.22,23865.91,2022,individual,Dermatology,"503 Main St, IL",,,,normal
+1999000403,"Provider403, Normal",Dermatology,IL,99203,Office/outpatient visit new,306,2448,2448,524521.85,203370.44,2022,individual,Dermatology,"503 Main St, IL",,,,normal
+1999000403,"Provider403, Normal",Dermatology,IL,99204,Office/outpatient visit new,383,1149,1149,127496.86,79439.24,2022,individual,Dermatology,"503 Main St, IL",,,,normal
+1999000404,"Provider404, Normal",Dermatology,MI,99214,Office/outpatient visit est,193,1158,1158,158385.33,74972.13,2022,individual,Dermatology,"504 Main St, MI",,,,normal
+1999000404,"Provider404, Normal",Dermatology,MI,93000,Electrocardiogram complete,246,1722,1722,185342.11,109609.46,2022,individual,Dermatology,"504 Main St, MI",,,,normal
+1999000405,"Provider405, Normal",Neurology,IL,99215,Office/outpatient visit est,194,970,970,122029.41,81319.93,2022,individual,Neurology,"505 Main St, IL",,,,normal
+1999000405,"Provider405, Normal",Neurology,IL,99204,Office/outpatient visit new,186,558,558,98378.24,41510.21,2022,individual,Neurology,"505 Main St, IL",,,,normal
+1999000405,"Provider405, Normal",Neurology,IL,36415,Routine venipuncture,375,1500,1500,250500.09,115798.58,2022,individual,Neurology,"505 Main St, IL",,,,normal
+1999000406,"Provider406, Normal",Orthopedic Surgery,NC,99215,Office/outpatient visit est,83,332,332,66061.62,26970.41,2022,individual,Orthopedic Surgery,"506 Main St, NC",,,,normal
+1999000406,"Provider406, Normal",Orthopedic Surgery,NC,93000,Electrocardiogram complete,211,422,422,116914.68,44509.98,2022,individual,Orthopedic Surgery,"506 Main St, NC",,,,normal
+1999000407,"Provider407, Normal",Ophthalmology,NY,99215,Office/outpatient visit est,52,104,104,13712.33,6197.09,2022,individual,Ophthalmology,"507 Main St, NY",,,,normal
+1999000408,"Provider408, Normal",Family Practice,GA,99203,Office/outpatient visit new,396,1980,1980,293908.76,157509.34,2022,individual,Family Practice,"508 Main St, GA",,,,normal
+1999000408,"Provider408, Normal",Family Practice,GA,93000,Electrocardiogram complete,375,2625,2625,278835.17,106164.41,2022,individual,Family Practice,"508 Main St, GA",,,,normal
+1999000409,"Provider409, Normal",Family Practice,IL,99215,Office/outpatient visit est,396,2376,2376,428306.0,183341.64,2022,individual,Family Practice,"509 Main St, IL",,,,normal
+1999000410,"Provider410, Normal",Family Practice,GA,G0439,Annual wellness visit subsequent,381,2286,2286,651197.68,272105.77,2022,individual,Family Practice,"510 Main St, GA",,,,normal
+1999000411,"Provider411, Normal",Psychiatry,MI,36415,Routine venipuncture,268,804,804,176943.06,79991.92,2022,individual,Psychiatry,"511 Main St, MI",,,,normal
+1999000411,"Provider411, Normal",Psychiatry,MI,G0439,Annual wellness visit subsequent,172,1376,1376,202061.59,82256.15,2022,individual,Psychiatry,"511 Main St, MI",,,,normal
+1999000411,"Provider411, Normal",Psychiatry,MI,99204,Office/outpatient visit new,306,1530,1530,263677.27,137914.01,2022,individual,Psychiatry,"511 Main St, MI",,,,normal
+1999000412,"Provider412, Normal",Family Practice,OH,99204,Office/outpatient visit new,211,844,844,152454.12,94057.17,2022,individual,Family Practice,"512 Main St, OH",,,,normal
+1999000413,"Provider413, Normal",Cardiology,NY,99215,Office/outpatient visit est,149,298,298,43540.68,21810.45,2022,individual,Cardiology,"513 Main St, NY",,,,normal
+1999000413,"Provider413, Normal",Cardiology,NY,93000,Electrocardiogram complete,278,1390,1390,171899.39,62523.95,2022,individual,Cardiology,"513 Main St, NY",,,,normal
+1999000414,"Provider414, Normal",Neurology,MI,99213,Office/outpatient visit est,234,1170,1170,96012.47,47351.87,2022,individual,Neurology,"514 Main St, MI",,,,normal
+1999000414,"Provider414, Normal",Neurology,MI,36415,Routine venipuncture,239,1912,1912,586144.93,212865.49,2022,individual,Neurology,"514 Main St, MI",,,,normal
+1999000414,"Provider414, Normal",Neurology,MI,99204,Office/outpatient visit new,315,2205,2205,587988.44,217789.45,2022,individual,Neurology,"514 Main St, MI",,,,normal
+1999000415,"Provider415, Normal",Orthopedic Surgery,GA,99204,Office/outpatient visit new,263,1315,1315,111540.25,55653.41,2022,individual,Orthopedic Surgery,"515 Main St, GA",,,,normal
+1999000416,"Provider416, Normal",Neurology,FL,99215,Office/outpatient visit est,313,626,626,168244.75,70459.0,2022,individual,Neurology,"516 Main St, FL",,,,normal
+1999000416,"Provider416, Normal",Neurology,FL,99204,Office/outpatient visit new,379,758,758,75882.0,35410.57,2022,individual,Neurology,"516 Main St, FL",,,,normal
+1999000417,"Provider417, Normal",Psychiatry,FL,99204,Office/outpatient visit new,234,936,936,106059.67,53289.12,2022,individual,Psychiatry,"517 Main St, FL",,,,normal
+1999000418,"Provider418, Normal",Neurology,OH,99204,Office/outpatient visit new,81,405,405,38858.06,16828.02,2022,individual,Neurology,"518 Main St, OH",,,,normal
+1999000418,"Provider418, Normal",Neurology,OH,36415,Routine venipuncture,219,657,657,161517.51,60451.57,2022,individual,Neurology,"518 Main St, OH",,,,normal
+1999000419,"Provider419, Normal",Internal Medicine,TX,99203,Office/outpatient visit new,50,300,300,26450.16,15657.18,2022,individual,Internal Medicine,"519 Main St, TX",,,,normal
+1999000420,"Provider420, Normal",Family Practice,MI,G0439,Annual wellness visit subsequent,398,1592,1592,282637.92,161352.14,2022,individual,Family Practice,"520 Main St, MI",,,,normal
+1999000421,"Provider421, Normal",Nurse Practitioner,CA,99204,Office/outpatient visit new,95,570,570,47173.27,23970.94,2022,individual,Nurse Practitioner,"521 Main St, CA",,,,normal
+1999000422,"Provider422, Normal",Neurology,IL,99203,Office/outpatient visit new,393,3144,3144,468623.21,283524.01,2022,individual,Neurology,"522 Main St, IL",,,,normal
+1999000422,"Provider422, Normal",Neurology,IL,99213,Office/outpatient visit est,194,1552,1552,398220.75,147037.6,2022,individual,Neurology,"522 Main St, IL",,,,normal
+1999000422,"Provider422, Normal",Neurology,IL,99204,Office/outpatient visit new,329,2632,2632,261932.79,113927.52,2022,individual,Neurology,"522 Main St, IL",,,,normal
+1999000423,"Provider423, Normal",Dermatology,CA,93000,Electrocardiogram complete,290,580,580,88505.76,43315.49,2022,individual,Dermatology,"523 Main St, CA",,,,normal
+1999000423,"Provider423, Normal",Dermatology,CA,99213,Office/outpatient visit est,275,1925,1925,177409.62,100560.64,2022,individual,Dermatology,"523 Main St, CA",,,,normal
+1999000423,"Provider423, Normal",Dermatology,CA,99203,Office/outpatient visit new,307,2149,2149,359088.2,132392.57,2022,individual,Dermatology,"523 Main St, CA",,,,normal
+1999000424,"Provider424, Normal",Physical Therapy,GA,36415,Routine venipuncture,343,1372,1372,168620.4,90256.15,2022,individual,Physical Therapy,"524 Main St, GA",,,,normal
+1999000424,"Provider424, Normal",Physical Therapy,GA,G0439,Annual wellness visit subsequent,84,336,336,69292.36,37138.25,2022,individual,Physical Therapy,"524 Main St, GA",,,,normal
+1999000425,"Provider425, Normal",Psychiatry,MI,36415,Routine venipuncture,293,2344,2344,345200.82,154706.66,2022,individual,Psychiatry,"525 Main St, MI",,,,normal
+1999000425,"Provider425, Normal",Psychiatry,MI,99215,Office/outpatient visit est,221,1768,1768,205886.87,107261.36,2022,individual,Psychiatry,"525 Main St, MI",,,,normal
+1999000425,"Provider425, Normal",Psychiatry,MI,99213,Office/outpatient visit est,345,2415,2415,622246.57,266636.74,2022,individual,Psychiatry,"525 Main St, MI",,,,normal
+1999000426,"Provider426, Normal",Physical Therapy,NY,99203,Office/outpatient visit new,248,1240,1240,194743.53,104673.48,2022,individual,Physical Therapy,"526 Main St, NY",,,,normal
+1999000427,"Provider427, Normal",Psychiatry,GA,99213,Office/outpatient visit est,190,570,570,76912.15,41240.69,2022,individual,Psychiatry,"527 Main St, GA",,,,normal
+1999000427,"Provider427, Normal",Psychiatry,GA,G0439,Annual wellness visit subsequent,379,2274,2274,368387.94,158092.2,2022,individual,Psychiatry,"527 Main St, GA",,,,normal
+1999000428,"Provider428, Normal",Dermatology,IL,93000,Electrocardiogram complete,272,1088,1088,129591.28,70208.47,2022,individual,Dermatology,"528 Main St, IL",,,,normal
+1999000428,"Provider428, Normal",Dermatology,IL,99215,Office/outpatient visit est,138,552,552,63030.79,27359.54,2022,individual,Dermatology,"528 Main St, IL",,,,normal
+1999000428,"Provider428, Normal",Dermatology,IL,G0439,Annual wellness visit subsequent,393,1179,1179,170103.72,65226.14,2022,individual,Dermatology,"528 Main St, IL",,,,normal
+1999000429,"Provider429, Normal",Ophthalmology,MI,99204,Office/outpatient visit new,191,573,573,77086.67,39462.79,2022,individual,Ophthalmology,"529 Main St, MI",,,,normal
+1999000429,"Provider429, Normal",Ophthalmology,MI,99213,Office/outpatient visit est,313,939,939,172256.05,58166.27,2022,individual,Ophthalmology,"529 Main St, MI",,,,normal
+1999000429,"Provider429, Normal",Ophthalmology,MI,99214,Office/outpatient visit est,323,1292,1292,209091.08,123765.06,2022,individual,Ophthalmology,"529 Main St, MI",,,,normal
+1999000430,"Provider430, Normal",Psychiatry,CA,99204,Office/outpatient visit new,280,1400,1400,187127.99,105332.51,2022,individual,Psychiatry,"530 Main St, CA",,,,normal
+1999000431,"Provider431, Normal",Internal Medicine,OH,99214,Office/outpatient visit est,73,365,365,68503.43,28959.0,2022,individual,Internal Medicine,"531 Main St, OH",,,,normal
+1999000431,"Provider431, Normal",Internal Medicine,OH,36415,Routine venipuncture,391,782,782,110765.94,40772.04,2022,individual,Internal Medicine,"531 Main St, OH",,,,normal
+1999000432,"Provider432, Normal",Ophthalmology,CA,99214,Office/outpatient visit est,325,2600,2600,456246.94,190564.2,2022,individual,Ophthalmology,"532 Main St, CA",,,,normal
+1999000433,"Provider433, Normal",Nurse Practitioner,NY,36415,Routine venipuncture,192,1536,1536,286676.07,133757.97,2022,individual,Nurse Practitioner,"533 Main St, NY",,,,normal
+1999000433,"Provider433, Normal",Nurse Practitioner,NY,99203,Office/outpatient visit new,331,1986,1986,261702.13,89009.39,2022,individual,Nurse Practitioner,"533 Main St, NY",,,,normal
+1999000433,"Provider433, Normal",Nurse Practitioner,NY,G0439,Annual wellness visit subsequent,90,720,720,74057.67,40768.58,2022,individual,Nurse Practitioner,"533 Main St, NY",,,,normal
+1999000434,"Provider434, Normal",Family Practice,FL,99215,Office/outpatient visit est,322,644,644,71463.73,33824.56,2022,individual,Family Practice,"534 Main St, FL",,,,normal
+1999000435,"Provider435, Normal",Nurse Practitioner,GA,99213,Office/outpatient visit est,187,1309,1309,228637.54,81966.27,2022,individual,Nurse Practitioner,"535 Main St, GA",,,,normal
+1999000435,"Provider435, Normal",Nurse Practitioner,GA,99214,Office/outpatient visit est,76,532,532,59208.69,31214.52,2022,individual,Nurse Practitioner,"535 Main St, GA",,,,normal
+1999000436,"Provider436, Normal",Nurse Practitioner,NY,99214,Office/outpatient visit est,155,1085,1085,106943.94,56332.28,2022,individual,Nurse Practitioner,"536 Main St, NY",,,,normal
+1999000436,"Provider436, Normal",Nurse Practitioner,NY,99204,Office/outpatient visit new,112,224,224,26966.64,10028.71,2022,individual,Nurse Practitioner,"536 Main St, NY",,,,normal
+1999000437,"Provider437, Normal",Nurse Practitioner,MI,G0439,Annual wellness visit subsequent,279,1953,1953,264298.26,125631.21,2022,individual,Nurse Practitioner,"537 Main St, MI",,,,normal
+1999000437,"Provider437, Normal",Nurse Practitioner,MI,99213,Office/outpatient visit est,179,1074,1074,192706.88,89355.22,2022,individual,Nurse Practitioner,"537 Main St, MI",,,,normal
+1999000438,"Provider438, Normal",Nurse Practitioner,TX,93000,Electrocardiogram complete,168,336,336,46776.47,15894.87,2022,individual,Nurse Practitioner,"538 Main St, TX",,,,normal
+1999000438,"Provider438, Normal",Nurse Practitioner,TX,99204,Office/outpatient visit new,334,2004,2004,697620.99,232590.06,2022,individual,Nurse Practitioner,"538 Main St, TX",,,,normal
+1999000439,"Provider439, Normal",Ophthalmology,MI,99215,Office/outpatient visit est,280,1680,1680,444805.4,154762.88,2022,individual,Ophthalmology,"539 Main St, MI",,,,normal
+1999000440,"Provider440, Normal",Cardiology,MI,G0439,Annual wellness visit subsequent,280,1120,1120,161277.41,81387.99,2022,individual,Cardiology,"540 Main St, MI",,,,normal
+1999000440,"Provider440, Normal",Cardiology,MI,99213,Office/outpatient visit est,93,744,744,83284.86,39332.3,2022,individual,Cardiology,"540 Main St, MI",,,,normal
+1999000441,"Provider441, Normal",Psychiatry,OH,36415,Routine venipuncture,58,290,290,25629.69,13642.99,2022,individual,Psychiatry,"541 Main St, OH",,,,normal
+1999000441,"Provider441, Normal",Psychiatry,OH,G0439,Annual wellness visit subsequent,99,792,792,130153.49,57288.53,2022,individual,Psychiatry,"541 Main St, OH",,,,normal
+1999000441,"Provider441, Normal",Psychiatry,OH,99204,Office/outpatient visit new,40,280,280,67266.62,30673.83,2022,individual,Psychiatry,"541 Main St, OH",,,,normal
+1999000442,"Provider442, Normal",Internal Medicine,NY,93000,Electrocardiogram complete,360,1800,1800,327557.95,181438.64,2022,individual,Internal Medicine,"542 Main St, NY",,,,normal
+1999000442,"Provider442, Normal",Internal Medicine,NY,99204,Office/outpatient visit new,321,963,963,237263.07,109987.91,2022,individual,Internal Medicine,"542 Main St, NY",,,,normal
+1999000442,"Provider442, Normal",Internal Medicine,NY,99203,Office/outpatient visit new,397,1985,1985,292072.48,98682.46,2022,individual,Internal Medicine,"542 Main St, NY",,,,normal
+1999000443,"Provider443, Normal",Nurse Practitioner,NY,99215,Office/outpatient visit est,47,282,282,37630.65,20484.27,2022,individual,Nurse Practitioner,"543 Main St, NY",,,,normal
+1999000443,"Provider443, Normal",Nurse Practitioner,NY,G0439,Annual wellness visit subsequent,98,490,490,140198.96,56724.78,2022,individual,Nurse Practitioner,"543 Main St, NY",,,,normal
+1999000443,"Provider443, Normal",Nurse Practitioner,NY,99204,Office/outpatient visit new,118,590,590,131035.89,67621.22,2022,individual,Nurse Practitioner,"543 Main St, NY",,,,normal
+1999000444,"Provider444, Normal",Ophthalmology,IL,G0439,Annual wellness visit subsequent,273,1638,1638,150863.22,84473.88,2022,individual,Ophthalmology,"544 Main St, IL",,,,normal
+1999000444,"Provider444, Normal",Ophthalmology,IL,99214,Office/outpatient visit est,346,2076,2076,352859.02,206984.27,2022,individual,Ophthalmology,"544 Main St, IL",,,,normal
+1999000445,"Provider445, Normal",Family Practice,OH,93000,Electrocardiogram complete,299,1196,1196,243130.39,126350.17,2022,individual,Family Practice,"545 Main St, OH",,,,normal
+1999000445,"Provider445, Normal",Family Practice,OH,36415,Routine venipuncture,192,1536,1536,400468.81,133562.91,2022,individual,Family Practice,"545 Main St, OH",,,,normal
+1999000446,"Provider446, Normal",Psychiatry,FL,G0439,Annual wellness visit subsequent,210,1260,1260,262973.23,127297.57,2022,individual,Psychiatry,"546 Main St, FL",,,,normal
+1999000446,"Provider446, Normal",Psychiatry,FL,99215,Office/outpatient visit est,204,1632,1632,228934.28,89910.45,2022,individual,Psychiatry,"546 Main St, FL",,,,normal
+1999000447,"Provider447, Normal",Nurse Practitioner,IL,36415,Routine venipuncture,62,248,248,63165.78,24694.95,2022,individual,Nurse Practitioner,"547 Main St, IL",,,,normal
+1999000448,"Provider448, Normal",Neurology,IL,99215,Office/outpatient visit est,104,624,624,146154.02,73150.45,2022,individual,Neurology,"548 Main St, IL",,,,normal
+1999000448,"Provider448, Normal",Neurology,IL,99203,Office/outpatient visit new,91,728,728,129219.03,78335.1,2022,individual,Neurology,"548 Main St, IL",,,,normal
+1999000448,"Provider448, Normal",Neurology,IL,99213,Office/outpatient visit est,273,546,546,112931.56,53396.35,2022,individual,Neurology,"548 Main St, IL",,,,normal
+1999000449,"Provider449, Normal",Cardiology,CA,99204,Office/outpatient visit new,359,2513,2513,292382.02,180430.05,2022,individual,Cardiology,"549 Main St, CA",,,,normal
+1999000449,"Provider449, Normal",Cardiology,CA,99215,Office/outpatient visit est,208,1664,1664,359627.84,156330.47,2022,individual,Cardiology,"549 Main St, CA",,,,normal
+1999000450,"Provider450, Normal",Dermatology,GA,99213,Office/outpatient visit est,160,1120,1120,204929.24,106122.2,2022,individual,Dermatology,"550 Main St, GA",,,,normal
+1999000450,"Provider450, Normal",Dermatology,GA,99204,Office/outpatient visit new,156,1092,1092,153050.75,51575.54,2022,individual,Dermatology,"550 Main St, GA",,,,normal
+1999000450,"Provider450, Normal",Dermatology,GA,G0439,Annual wellness visit subsequent,364,2548,2548,605882.76,279786.55,2022,individual,Dermatology,"550 Main St, GA",,,,normal
+1999000451,"Provider451, Normal",Ophthalmology,TX,93000,Electrocardiogram complete,68,272,272,40088.19,18680.16,2022,individual,Ophthalmology,"551 Main St, TX",,,,normal
+1999000452,"Provider452, Normal",Orthopedic Surgery,NC,99215,Office/outpatient visit est,129,258,258,47490.21,22899.91,2022,individual,Orthopedic Surgery,"552 Main St, NC",,,,normal
+1999000452,"Provider452, Normal",Orthopedic Surgery,NC,99214,Office/outpatient visit est,389,1167,1167,221188.14,93142.21,2022,individual,Orthopedic Surgery,"552 Main St, NC",,,,normal
+1999000453,"Provider453, Normal",Orthopedic Surgery,GA,99204,Office/outpatient visit new,381,762,762,187429.62,85277.46,2022,individual,Orthopedic Surgery,"553 Main St, GA",,,,normal
+1999000453,"Provider453, Normal",Orthopedic Surgery,GA,99203,Office/outpatient visit new,187,1309,1309,176542.5,109599.76,2022,individual,Orthopedic Surgery,"553 Main St, GA",,,,normal
+1999000453,"Provider453, Normal",Orthopedic Surgery,GA,99215,Office/outpatient visit est,216,1296,1296,243849.74,82856.31,2022,individual,Orthopedic Surgery,"553 Main St, GA",,,,normal
+1999000454,"Provider454, Normal",Ophthalmology,GA,99203,Office/outpatient visit new,287,574,574,79820.24,33852.49,2022,individual,Ophthalmology,"554 Main St, GA",,,,normal
+1999000454,"Provider454, Normal",Ophthalmology,GA,G0439,Annual wellness visit subsequent,334,1336,1336,309959.58,159538.93,2022,individual,Ophthalmology,"554 Main St, GA",,,,normal
+1999000455,"Provider455, Normal",Neurology,OH,99213,Office/outpatient visit est,350,2450,2450,557989.52,195358.55,2022,individual,Neurology,"555 Main St, OH",,,,normal
+1999000456,"Provider456, Normal",Ophthalmology,NY,93000,Electrocardiogram complete,137,822,822,129986.15,49361.22,2022,individual,Ophthalmology,"556 Main St, NY",,,,normal
+1999000456,"Provider456, Normal",Ophthalmology,NY,99214,Office/outpatient visit est,377,2639,2639,690091.6,282549.73,2022,individual,Ophthalmology,"556 Main St, NY",,,,normal
+1999000456,"Provider456, Normal",Ophthalmology,NY,G0439,Annual wellness visit subsequent,361,2527,2527,292571.07,109049.67,2022,individual,Ophthalmology,"556 Main St, NY",,,,normal
+1999000457,"Provider457, Normal",Internal Medicine,MI,99215,Office/outpatient visit est,191,764,764,134456.83,76246.03,2022,individual,Internal Medicine,"557 Main St, MI",,,,normal
+1999000457,"Provider457, Normal",Internal Medicine,MI,99213,Office/outpatient visit est,107,856,856,210491.93,71178.64,2022,individual,Internal Medicine,"557 Main St, MI",,,,normal
+1999000458,"Provider458, Normal",Physical Therapy,NC,99215,Office/outpatient visit est,286,2288,2288,408333.91,145542.69,2022,individual,Physical Therapy,"558 Main St, NC",,,,normal
+1999000458,"Provider458, Normal",Physical Therapy,NC,G0439,Annual wellness visit subsequent,98,490,490,98125.78,57345.42,2022,individual,Physical Therapy,"558 Main St, NC",,,,normal
+1999000459,"Provider459, Normal",Orthopedic Surgery,IL,93000,Electrocardiogram complete,47,188,188,34020.27,15590.05,2022,individual,Orthopedic Surgery,"559 Main St, IL",,,,normal
+1999000459,"Provider459, Normal",Orthopedic Surgery,IL,99213,Office/outpatient visit est,384,2688,2688,599201.79,252100.17,2022,individual,Orthopedic Surgery,"559 Main St, IL",,,,normal
+1999000459,"Provider459, Normal",Orthopedic Surgery,IL,99203,Office/outpatient visit new,366,1464,1464,131863.78,71249.5,2022,individual,Orthopedic Surgery,"559 Main St, IL",,,,normal
+1999000460,"Provider460, Normal",Internal Medicine,MI,93000,Electrocardiogram complete,371,742,742,148032.13,67397.58,2022,individual,Internal Medicine,"560 Main St, MI",,,,normal
+1999000460,"Provider460, Normal",Internal Medicine,MI,99204,Office/outpatient visit new,398,1592,1592,245166.99,146367.14,2022,individual,Internal Medicine,"560 Main St, MI",,,,normal
+1999000460,"Provider460, Normal",Internal Medicine,MI,99214,Office/outpatient visit est,63,126,126,18153.29,8108.0,2022,individual,Internal Medicine,"560 Main St, MI",,,,normal
+1999000461,"Provider461, Normal",Family Practice,NY,99215,Office/outpatient visit est,229,1603,1603,472984.63,185868.59,2022,individual,Family Practice,"561 Main St, NY",,,,normal
+1999000461,"Provider461, Normal",Family Practice,NY,99203,Office/outpatient visit new,316,1580,1580,355955.21,137439.82,2022,individual,Family Practice,"561 Main St, NY",,,,normal
+1999000461,"Provider461, Normal",Family Practice,NY,36415,Routine venipuncture,252,1764,1764,188850.54,84533.93,2022,individual,Family Practice,"561 Main St, NY",,,,normal
+1999000462,"Provider462, Normal",Neurology,OH,93000,Electrocardiogram complete,151,755,755,105798.19,57059.63,2022,individual,Neurology,"562 Main St, OH",,,,normal
+1999000463,"Provider463, Normal",Dermatology,CA,93000,Electrocardiogram complete,223,446,446,57192.23,32045.62,2022,individual,Dermatology,"563 Main St, CA",,,,normal
+1999000463,"Provider463, Normal",Dermatology,CA,99204,Office/outpatient visit new,102,816,816,141551.61,86443.19,2022,individual,Dermatology,"563 Main St, CA",,,,normal
+1999000463,"Provider463, Normal",Dermatology,CA,G0439,Annual wellness visit subsequent,148,1036,1036,279228.55,94441.17,2022,individual,Dermatology,"563 Main St, CA",,,,normal
+1999000464,"Provider464, Normal",Internal Medicine,PA,99215,Office/outpatient visit est,329,987,987,118876.62,44897.46,2022,individual,Internal Medicine,"564 Main St, PA",,,,normal
+1999000465,"Provider465, Normal",Orthopedic Surgery,MI,99203,Office/outpatient visit new,208,1664,1664,245745.54,86202.41,2022,individual,Orthopedic Surgery,"565 Main St, MI",,,,normal
+1999000466,"Provider466, Normal",Internal Medicine,OH,99215,Office/outpatient visit est,316,1264,1264,218609.51,131305.72,2022,individual,Internal Medicine,"566 Main St, OH",,,,normal
+1999000467,"Provider467, Normal",Internal Medicine,FL,93000,Electrocardiogram complete,161,966,966,112130.63,63661.06,2022,individual,Internal Medicine,"567 Main St, FL",,,,normal
+1999000468,"Provider468, Normal",Internal Medicine,FL,36415,Routine venipuncture,72,360,360,55796.59,27310.33,2022,individual,Internal Medicine,"568 Main St, FL",,,,normal
+1999000468,"Provider468, Normal",Internal Medicine,FL,99204,Office/outpatient visit new,343,686,686,95731.74,52246.06,2022,individual,Internal Medicine,"568 Main St, FL",,,,normal
+1999000468,"Provider468, Normal",Internal Medicine,FL,99213,Office/outpatient visit est,354,708,708,199018.98,69511.04,2022,individual,Internal Medicine,"568 Main St, FL",,,,normal
+1999000469,"Provider469, Normal",Physical Therapy,OH,99213,Office/outpatient visit est,285,2280,2280,415930.71,164454.99,2022,individual,Physical Therapy,"569 Main St, OH",,,,normal
+1999000469,"Provider469, Normal",Physical Therapy,OH,G0439,Annual wellness visit subsequent,291,2037,2037,369911.24,229724.85,2022,individual,Physical Therapy,"569 Main St, OH",,,,normal
+1999000470,"Provider470, Normal",Family Practice,PA,99215,Office/outpatient visit est,180,1080,1080,227371.1,97897.83,2022,individual,Family Practice,"570 Main St, PA",,,,normal
+1999000470,"Provider470, Normal",Family Practice,PA,99213,Office/outpatient visit est,206,1030,1030,282748.93,123157.33,2022,individual,Family Practice,"570 Main St, PA",,,,normal
+1999000470,"Provider470, Normal",Family Practice,PA,99214,Office/outpatient visit est,272,1632,1632,237957.61,144324.52,2022,individual,Family Practice,"570 Main St, PA",,,,normal
+1999000471,"Provider471, Normal",Family Practice,NC,99203,Office/outpatient visit new,156,780,780,114134.55,52349.33,2022,individual,Family Practice,"571 Main St, NC",,,,normal
+1999000471,"Provider471, Normal",Family Practice,NC,G0439,Annual wellness visit subsequent,252,1764,1764,179726.28,83978.51,2022,individual,Family Practice,"571 Main St, NC",,,,normal
+1999000471,"Provider471, Normal",Family Practice,NC,36415,Routine venipuncture,380,1520,1520,183814.22,106315.0,2022,individual,Family Practice,"571 Main St, NC",,,,normal
+1999000472,"Provider472, Normal",Psychiatry,CA,99214,Office/outpatient visit est,87,435,435,54147.26,20760.44,2022,individual,Psychiatry,"572 Main St, CA",,,,normal
+1999000473,"Provider473, Normal",Cardiology,NC,93000,Electrocardiogram complete,383,766,766,156861.27,55814.35,2022,individual,Cardiology,"573 Main St, NC",,,,normal
+1999000474,"Provider474, Normal",Neurology,TX,99204,Office/outpatient visit new,93,558,558,77893.88,44970.9,2022,individual,Neurology,"574 Main St, TX",,,,normal
+1999000474,"Provider474, Normal",Neurology,TX,99215,Office/outpatient visit est,286,858,858,187281.63,92476.95,2022,individual,Neurology,"574 Main St, TX",,,,normal
+1999000475,"Provider475, Normal",Physical Therapy,PA,99204,Office/outpatient visit new,333,999,999,289153.71,104473.13,2022,individual,Physical Therapy,"575 Main St, PA",,,,normal
+1999000476,"Provider476, Normal",Nurse Practitioner,MI,99213,Office/outpatient visit est,395,1580,1580,127695.68,66859.68,2022,individual,Nurse Practitioner,"576 Main St, MI",,,,normal
+1999000476,"Provider476, Normal",Nurse Practitioner,MI,99204,Office/outpatient visit new,198,792,792,95553.58,53920.84,2022,individual,Nurse Practitioner,"576 Main St, MI",,,,normal
+1999000476,"Provider476, Normal",Nurse Practitioner,MI,93000,Electrocardiogram complete,113,678,678,100713.83,62774.37,2022,individual,Nurse Practitioner,"576 Main St, MI",,,,normal
+1999000477,"Provider477, Normal",Internal Medicine,CA,99203,Office/outpatient visit new,272,1088,1088,112579.61,57220.9,2022,individual,Internal Medicine,"577 Main St, CA",,,,normal
+1999000477,"Provider477, Normal",Internal Medicine,CA,G0439,Annual wellness visit subsequent,206,1648,1648,455007.95,190035.15,2022,individual,Internal Medicine,"577 Main St, CA",,,,normal
+1999000477,"Provider477, Normal",Internal Medicine,CA,36415,Routine venipuncture,66,198,198,25270.73,10413.37,2022,individual,Internal Medicine,"577 Main St, CA",,,,normal
+1999000478,"Provider478, Normal",Family Practice,OH,36415,Routine venipuncture,350,1750,1750,233363.21,127985.72,2022,individual,Family Practice,"578 Main St, OH",,,,normal
+1999000478,"Provider478, Normal",Family Practice,OH,99203,Office/outpatient visit new,302,604,604,68051.03,40838.75,2022,individual,Family Practice,"578 Main St, OH",,,,normal
+1999000479,"Provider479, Normal",Nurse Practitioner,GA,99204,Office/outpatient visit new,242,1452,1452,116425.81,64443.47,2022,individual,Nurse Practitioner,"579 Main St, GA",,,,normal
+1999000479,"Provider479, Normal",Nurse Practitioner,GA,99213,Office/outpatient visit est,148,1184,1184,113672.63,60358.88,2022,individual,Nurse Practitioner,"579 Main St, GA",,,,normal
+1999000479,"Provider479, Normal",Nurse Practitioner,GA,99214,Office/outpatient visit est,207,414,414,44066.72,16816.01,2022,individual,Nurse Practitioner,"579 Main St, GA",,,,normal

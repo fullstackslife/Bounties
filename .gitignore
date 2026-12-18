@@ -1,0 +1,44 @@
+# Secrets and local env
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Databases and run artifacts
+*.db
+*.sqlite
+*.sqlite3
+runs/*
+!runs/.gitkeep
+cases/*
+!cases/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Patient / PHI-looking dumps (never commit)
+*patient*
+*phi*
+*ssn*
