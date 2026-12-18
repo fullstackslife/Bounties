@@ -1,0 +1,22 @@
+hcpcs,minutes,description
+99213,15,Office/outpatient visit est
+99214,25,Office/outpatient visit est
+99215,40,Office/outpatient visit est
+99203,30,Office/outpatient visit new
+99204,45,Office/outpatient visit new
+99205,60,Office/outpatient visit new
+99232,25,Subsequent hospital care
+99233,35,Subsequent hospital care
+99291,60,Critical care first hour
+99292,30,Critical care additional
+27447,120,Total knee arthroplasty
+27130,150,Total hip arthroplasty
+66984,45,Cataract surgery with IOL
+45378,30,Colonoscopy diagnostic
+45380,35,Colonoscopy with biopsy
+93000,10,Electrocardiogram complete
+36415,5,Routine venipuncture
+G0438,40,Annual wellness visit initial
+G0439,30,Annual wellness visit subsequent
+J1100,5,Injection dexamethasone
+J3420,5,Injection vitamin B12

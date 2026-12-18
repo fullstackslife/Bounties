@@ -1,0 +1,14 @@
+# source: SBA Table of Small Business Size Standards (synthetic subset for BADGE local use)
+# retrieval_date: 2026-03-18
+# note: edit to match current SBA standards for production reviews; unknown NAICS => NEEDS MORE DATA
+naics_code,basis,threshold,notes
+541330,revenue,47500000,Engineering services
+541511,revenue,34000000,Custom computer programming
+541512,revenue,34000000,Computer systems design
+541611,revenue,24500000,Admin management consulting
+236220,revenue,45000000,Commercial building construction
+238210,revenue,19000000,Electrical contractors
+561210,revenue,47000000,Facilities support
+334111,employees,1250,Electronic computer manufacturing
+541715,employees,1000,R&D physical engineering life sciences
+237310,revenue,45000000,Highway street bridge construction
