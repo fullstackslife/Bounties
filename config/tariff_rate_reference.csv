@@ -1,0 +1,10 @@
+# source_url: https://hts.usitc.gov/
+# retrieval_date: 2026-03-18
+# note: Editable stub only. Rates are synthetic placeholders for local enrichment experiments.
+# Entered value and duty are not derived from public BOL/manifest fields in this lane.
+hs_code,description,general_rate_pct,special_rate_note,ad_cvd_flag
+7208,Flat-rolled iron or nonalloy steel,0.0,editable stub,1
+8501,Electric motors and generators,2.5,editable stub,0
+8541,Semiconductor devices / solar cells,0.0,editable stub,1
+4412,Plywood veneered panels,8.0,editable stub,1
+7604,Aluminum bars rods profiles,5.0,editable stub,1

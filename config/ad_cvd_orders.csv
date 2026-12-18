@@ -1,0 +1,9 @@
+# source_url: https://www.trade.gov/data-visualization/adcvd-search
+# retrieval_date: 2026-03-18
+# note: Synthetic reference rows for BADGE Hunter customs lane demos. Not an official schedule.
+product_keyword,order_country,order_type,rate_pct,notes
+steel products,CN,AD,25.0,synthetic carbon steel products order
+solar cells,CN,CVD,15.0,synthetic crystalline silicon photovoltaic cells
+hardwood plywood,CN,AD,18.0,synthetic hardwood plywood products
+aluminum extrusions,CN,AD,33.0,synthetic aluminum extrusions
+titanium sponge,JP,AD,12.0,synthetic titanium sponge
