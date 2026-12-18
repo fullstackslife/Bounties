@@ -1,29 +1,37 @@
 # BADGE Hunter (Bounties)
 
-Local toolkit for finding federal whistleblower / False Claims Act leads from **public** provider payment data, building an evidence packet, and handing it to a human and a qui tam attorney.
+Local toolkit for finding federal whistleblower / False Claims Act leads from **public** data, building an evidence packet, and handing it to a human and a qui tam attorney.
 
 This tool does **not** file anything and does **not** contact the government.
 
-## Lane 1: Medicaid / Medicare provider outlier hunter
+## Demo site (GitHub Pages)
 
-Public CMS payment data shows what the government paid every provider. Most providers look normal for their specialty and state. A few bill amounts that look physically impossible.
+Live demo (synthetic data only): https://fullstackslife.github.io/Bounties/
 
-1. **FINDER** flags outliers with deterministic math first, then an optional LLM explains the flag.
-2. **DEFENDER**, a second separate LLM call with a different prompt and no Finder reasoning in context, argues the provider is legitimate.
-3. **SURVIVORS**, providers the Defender cannot plausibly explain, become a case packet for human attorney review.
+The Pages site is a **static** export of rules-only runs on `data/sample_*_synthetic.csv` only. It cannot run FastAPI, SQLite, the pipeline, or an LLM. Real runs stay local. Nothing from real `cases/` or `runs/` input is ever published.
 
-A weird number is **not** proof of fraud. Labels used everywhere: `outlier`, `defense`, `verdict = SURVIVES / EXPLAINED / NEEDS MORE DATA`.
+## Lanes
+
+| Lane | CLI | Sample |
+| --- | --- | --- |
+| 1 Medicaid / Medicare provider outliers | `--lane medicaid` | `data/sample_synthetic.csv` |
+| 2 Customs / tariff evasion patterns (manifest CSV) | `--lane customs` | `data/sample_customs_synthetic.csv` |
+| 3 Federal procurement outliers | `--lane procurement` | `data/sample_procurement_synthetic.csv` |
+
+Shared engine: deterministic detection first, Finder LLM (or rules-only), separate Defender LLM (or rules-only), pure-code verdict, attorney packet.
+
+Labels everywhere: `outlier`, `defense`, `verdict = SURVIVES / EXPLAINED / NEEDS MORE DATA`. Never "fraud".
 
 ### Intentionally excluded
 
-- **PPP / COVID loan module**: not built. That data has already been heavily reviewed. Future bounty lanes can live under an extension point (`lanes/` conceptually; this repo uses `src/lane_medicaid/` for lane 1).
+- **PPP / COVID loan module**: not built. That data has already been heavily reviewed.
 
 ### Hard rules
 
-- No auto-reporting. No code submits to OIG, DOJ, CMS, or any government site. Nothing emails or messages anyone.
-- Provider-level public data only. No patient/beneficiary-level data. Patient-looking columns are refused and logged.
-- Enrichment is NPPES NPI Registry API only (public, no key, rate-limited, SQLite-cached). No LinkedIn / Google / logged-in scraping.
+- No auto-reporting. Nothing submits to OIG, DOJ, CMS, CBP, SBA, or any government site. Nothing emails anyone.
+- No LinkedIn / Google / logged-in scraping.
 - Every number in a case packet traces to a stored input row. No LLM-generated numbers as evidence.
+- No em dashes in README, dashboard, prompts, or generated packets.
 
 ## Setup
 
@@ -31,77 +39,44 @@ A weird number is **not** proof of fraud. Labels used everywhere: `outlier`, `de
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # optional; leave LLM unset for rules-only
-```
-
-## Data
-
-Primary source (download yourself):
-
-- CMS **Medicare Physician and Other Practitioners - by Provider and Service** on [data.cms.gov](https://data.cms.gov/)
-- Streamed in chunks; never loaded whole into memory.
-
-Minimum mapping layer (`src/lane_medicaid/mapping.py`): NPI, provider name, specialty/taxonomy, state, HCPCS + description, beneficiaries, services/units, submitted charges, total Medicare/Medicaid payment, payment year. Unmapped columns are logged. Patient-identifier columns are refused.
-
-Included sample (fully synthetic, ~200 providers):
-
-```text
-data/sample_synthetic.csv
-```
-
-Planted cases (names are explicit):
-
-| Tag | NPI | Expected |
-| --- | --- | --- |
-| SYNTHETIC_IMPOSSIBLE_HOURS | 1999000001 | severe hours flag, SURVIVES |
-| SYNTHETIC_UNITS_PER_BENE | 1999000002 | severe units/bene, SURVIVES |
-| SYNTHETIC_PEER_OUTLIER | 1999000003 | severe peer payment, SURVIVES |
-| SYNTHETIC_GROUP_BILLING | 1999000004 | high volume, EXPLAINED (group/org) |
-| SYNTHETIC_HIGH_VOLUME_NORMAL | 1999000005 | busy clinic, EXPLAINED / not SURVIVES |
-
-Regenerate sample:
-
-```bash
-python scripts/generate_sample.py
+cp .env.example .env   # optional; leave LLM / SAM unset for rules-only
 ```
 
 ## Run (rules-only, no API key)
 
 ```bash
-python -m src.run --lane medicaid --input data/sample_synthetic.csv --out runs/sample --no-llm
+python -m src.run --lane medicaid --input data/sample_synthetic.csv --out runs/medicaid --no-llm
+python -m src.run --lane procurement --input data/sample_procurement_synthetic.csv --out runs/procurement --no-llm
+python -m src.run --lane customs --input data/sample_customs_synthetic.csv --out runs/customs --no-llm
 ```
 
-Optional flags: `--limit N`, `--threshold 60`, `--enrich-nppes`, `--dashboard`.
-
-## Run with local LLM (LM Studio)
-
-Set in `.env`:
-
-```text
-LLM_BASE_URL=http://127.0.0.1:1234/v1
-LLM_API_KEY=lm-studio
-LLM_MODEL=your-local-model
-```
-
-Then omit `--no-llm`. If the endpoint is unset, the pipeline still runs in rules-only mode and writes Finder/Defender prompts into each case file for manual use.
-
-## Dashboard
-
-After a run:
+Local dashboard for a completed run:
 
 ```bash
-python -m src.run --serve-only runs/sample --host 127.0.0.1 --port 8000
+python -m src.run --serve-only runs/medicaid --port 8000
 ```
 
-Open `http://127.0.0.1:8000`. Shows rules-only vs LLM mode, sortable survivors, click-through to case packets.
-
-## Tests
+Static demo export (synthetic samples only):
 
 ```bash
-pytest -q
+python -m src.export_static --out site
 ```
 
-## Verdict logic (pure code)
+## Lane notes
+
+### Medicaid
+
+CMS Physician and Other Practitioners by Provider and Service CSV (streamed). NPPES enrichment optional. See `src/lane_medicaid/`.
+
+### Procurement
+
+Offline CSV is the default path. Optional USASpending fetch: `python scripts/fetch_usaspending.py --start YYYY-MM-DD --end YYYY-MM-DD --agency "..." --out data/usaspending_slice.csv` (partitions by month; refuses silent 10k truncation). SAM.gov enrichment only if `SAM_API_KEY` is set; otherwise CSV fields only.
+
+### Customs
+
+User-supplied bill-of-lading / manifest CSV only. Public AD/CVD reference tables live in `config/`. Entered value and duty paid are **not** public in vessel manifests; packets say so. Do not scrape paid aggregators.
+
+## Verdict logic (all lanes)
 
 - **SURVIVES**: score >= 70 AND Defender plausibility < 40 AND at least one severe rule fired
 - **EXPLAINED**: plausibility >= 70
@@ -111,16 +86,23 @@ pytest -q
 
 > This is a statistical outlier packet, not proof of fraud. Do not file or contact the government from this tool. Next step is review by a False Claims Act / qui tam attorney.
 
+## Tests
+
+```bash
+pytest -q
+```
+
 ## Layout
 
 ```text
-src/common/           llm.py, nppes.py, db.py
-src/lane_medicaid/    ingest, mapping, detect, finder, defender, verdict, packet, report, dashboard
-src/run.py            CLI
-prompts/              finder.md, defender.md
-config/hcpcs_minutes.csv
-data/sample_synthetic.csv
-cases/                generated survivor packets
-runs/                 generated run DBs + summaries
-tests/
+src/common/            shared llm, db, verdict, text helpers
+src/lane_medicaid/     Lane 1
+src/lane_customs/      Lane 2
+src/lane_procurement/  Lane 3
+src/export_static.py   synthetic-only GitHub Pages export
+prompts/               finder/defender prompts per lane
+config/                HCPCS minutes, NAICS size standards, AD/CVD tables
+data/sample_*_synthetic.csv
+cases*/, runs/         generated (gitignored)
+site/                  static export artifact only (gitignored)
 ```

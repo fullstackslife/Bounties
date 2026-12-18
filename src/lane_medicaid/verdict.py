@@ -1,33 +1,26 @@
-"""Pure-code verdict logic. No LLM."""
+"""Pure-code verdict logic. No LLM. Thin wrapper over shared engine."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
+from src.common.constants import (
+    VERDICT_EXPLAINED,
+    VERDICT_NEEDS_MORE_DATA,
+    VERDICT_SURVIVES,
+)
 from src.common.db import connect, fetch_all, fetch_one, init_db, log_run
+from src.common.verdict import compute_verdict
 
-VERDICT_SURVIVES = "SURVIVES"
-VERDICT_EXPLAINED = "EXPLAINED"
-VERDICT_NEEDS_MORE_DATA = "NEEDS MORE DATA"
-
-
-def compute_verdict(
-    score: float,
-    plausibility: float,
-    severe_fired: bool,
-) -> str:
-    """
-    SURVIVES if score 70+ AND Defender plausibility under 40 AND at least one severe rule fired.
-    EXPLAINED if plausibility 70+.
-    Everything else NEEDS MORE DATA.
-    """
-    if plausibility >= 70.0:
-        return VERDICT_EXPLAINED
-    if score >= 70.0 and plausibility < 40.0 and severe_fired:
-        return VERDICT_SURVIVES
-    return VERDICT_NEEDS_MORE_DATA
+__all__ = [
+    "VERDICT_SURVIVES",
+    "VERDICT_EXPLAINED",
+    "VERDICT_NEEDS_MORE_DATA",
+    "compute_verdict",
+    "apply_verdicts",
+]
 
 
 def apply_verdicts(db_path: Path | str) -> dict[str, Any]:

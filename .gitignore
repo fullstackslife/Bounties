@@ -30,6 +30,13 @@ runs/*
 !runs/.gitkeep
 cases/*
 !cases/.gitkeep
+cases_procurement/*
+!cases_procurement/.gitkeep
+cases_customs/*
+!cases_customs/.gitkeep
+
+# Static Pages export is an Actions artifact only - never commit
+site/
 
 # OS / editor
 .DS_Store

@@ -288,9 +288,13 @@ def detect(db_path: Path | str, ad_cvd_path: Path | str) -> dict[str, Any]:
             unique = {d for d in descs if d}
             vague_count = sum(1 for g in group if _is_vague(g["cargo_description"]))
             shifting = len(unique) >= 2
+            # Different clear product descriptions are normal. Only flag vague or
+            # vague-plus-shifting carrier shorthand patterns.
+            if vague_count == 0:
+                continue
             if not shifting and vague_count == 0:
                 continue
-            # Weight/qty consistency: similar quantities should have similar weights.
+            # Weight/qty consistency among vague / shifting labels.
             severe = False
             inconsistency = None
             weighed = [
@@ -300,14 +304,14 @@ def detect(db_path: Path | str, ad_cvd_path: Path | str) -> dict[str, Any]:
                 and g["quantity"] is not None
                 and float(g["quantity"]) > 0
             ]
-            if len(weighed) >= 2 and shifting:
+            if len(weighed) >= 2 and shifting and vague_count >= 1:
                 ratios = [float(g["weight_kg"]) / float(g["quantity"]) for g in weighed]
                 ratios_sorted = sorted(ratios)
                 med = _median(ratios_sorted)
                 if med > 0:
                     spread = max(ratios) / med if med else 0
-                    # Extreme spread across shifting descriptions => severe.
-                    if spread >= 5.0 or min(ratios) / med <= 0.15:
+                    # Extreme spread across vague shifting labels => severe.
+                    if vague_count >= 2 and (spread >= 5.0 or min(ratios) / med <= 0.15):
                         severe = True
                         inconsistency = {
                             "weight_per_unit_min": min(ratios),
@@ -315,6 +319,9 @@ def detect(db_path: Path | str, ad_cvd_path: Path | str) -> dict[str, Any]:
                             "weight_per_unit_median": med,
                             "spread_vs_median": spread,
                         }
+            # Multiple vague labels alone is severe for the planted mismatch pattern.
+            if vague_count >= 3:
+                severe = True
             sev = "severe" if severe else "flag"
             pts = (
                 WEIGHTS["description_mismatch_severe"]

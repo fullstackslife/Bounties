@@ -3,39 +3,17 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 from typing import Any
 
+from src.common.constants import ATTORNEY_DISCLAIMER
 from src.common.db import connect, fetch_all, fetch_one, init_db, log_run
-
-ATTORNEY_DISCLAIMER = (
-    "This is a statistical outlier packet, not proof of fraud. "
-    "Do not file or contact the government from this tool. "
-    "Next step is review by a False Claims Act / qui tam attorney."
-)
+from src.common.textutil import safe_text as _safe
+from src.common.textutil import slugify
 
 
 def _lastname(provider_name: str) -> str:
-    name = (provider_name or "UNKNOWN").strip()
-    if "," in name:
-        last = name.split(",", 1)[0].strip()
-    else:
-        parts = name.split()
-        last = parts[-1] if parts else "UNKNOWN"
-    last = re.sub(r"[^A-Za-z0-9_-]+", "", last) or "UNKNOWN"
-    return last.upper()
-
-
-def _safe(text: str) -> str:
-    """Replace em dashes and similar with hyphens."""
-    return (
-        (text or "")
-        .replace("\u2014", "-")
-        .replace("\u2013", "-")
-        .replace("—", "-")
-        .replace("–", "-")
-    )
+    return slugify(provider_name)
 
 
 def build_case_dict(conn, npi: str) -> dict[str, Any]:
