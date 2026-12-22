@@ -1,7 +1,16 @@
 # Secrets and local env
 .env
+.env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+credentials*.json
+service-account*.json
 
 # Python
 __pycache__/
@@ -22,10 +31,25 @@ build/
 .coverage
 htmlcov/
 
+# Real data files (only synthetic samples may be committed)
+data/*
+!data/sample_*_synthetic.csv
+!data/.gitkeep
+
+# Client folders (never commit)
+clients/
+client/
+client_data/
+client-*/
+
 # Databases and run artifacts
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
 *.sqlite
 *.sqlite3
+*.sqlite3-*
 runs/*
 !runs/.gitkeep
 cases/*
@@ -34,6 +58,8 @@ cases_procurement/*
 !cases_procurement/.gitkeep
 cases_customs/*
 !cases_customs/.gitkeep
+packets/
+site_private/
 
 # Static Pages export is an Actions artifact only - never commit
 site/

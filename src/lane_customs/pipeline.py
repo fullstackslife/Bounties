@@ -24,6 +24,7 @@ def run_customs_pipeline(
     limit: Optional[int] = None,
     threshold: float = 60.0,
     no_llm: bool = False,
+    copy_to_repo: bool = True,
 ) -> dict[str, Any]:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -48,12 +49,13 @@ def run_customs_pipeline(
     print(f"[badge:customs] verdict: {verdict_summary}")
     packet_summary = write_survivor_packets(db_path, cases_dir)
     repo_cases = ROOT / "cases_customs"
-    for path in packet_summary.get("paths") or []:
-        src = Path(path)
-        dest = repo_cases / src.name
-        if dest.exists():
-            shutil.rmtree(dest)
-        shutil.copytree(src, dest)
+    if copy_to_repo:
+        for path in packet_summary.get("paths") or []:
+            src = Path(path)
+            dest = repo_cases / src.name
+            if dest.exists():
+                shutil.rmtree(dest)
+            shutil.copytree(src, dest)
     print(f"[badge:customs] packets: {packet_summary}")
     summary = build_run_summary(db_path, llm_mode=llm_mode)
     summary.update(

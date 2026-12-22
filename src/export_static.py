@@ -34,7 +34,7 @@ LANES = {
         "runner": "procurement",
     },
     "customs": {
-        "title": "Lane 2: Customs / tariff evasion patterns",
+        "title": "Lane 2: Customs / manifest outlier patterns",
         "sample": ROOT / "data" / "sample_customs_synthetic.csv",
         "runner": "customs",
     },
@@ -135,9 +135,19 @@ nav a { margin-right: 1rem; }
 """
 
 
-def _require_synthetic(path: Path) -> None:
-    if "synthetic" not in path.name.lower():
+DATA_DIR = (ROOT / "data").resolve()
+SYNTHETIC_NAME = re.compile(r"^sample_[a-z0-9_]*synthetic\.csv$", re.IGNORECASE)
+
+
+def _require_synthetic(path: Path) -> Path:
+    """Allow only data/sample_*_synthetic.csv. Reject cases, runs, and databases."""
+    raw = Path(path)
+    if not raw.is_absolute():
+        raw = ROOT / raw
+    resolved = raw.resolve()
+    if resolved.parent != DATA_DIR or not SYNTHETIC_NAME.match(resolved.name):
         raise SystemExit(f"Refusing non-synthetic input for static export: {path}")
+    return resolved
 
 
 def _md_to_html(md: str) -> str:
@@ -195,15 +205,14 @@ def _survivor_name(row: dict[str, Any]) -> str:
 
 def _run_lane(lane: str, out_dir: Path) -> dict[str, Any]:
     meta = LANES[lane]
-    sample = meta["sample"]
-    _require_synthetic(sample)
+    sample = _require_synthetic(meta["sample"])
     out_dir.mkdir(parents=True, exist_ok=True)
     if lane == "medicaid":
-        return run_medicaid_pipeline(sample, out_dir, no_llm=True)
+        return run_medicaid_pipeline(sample, out_dir, no_llm=True, copy_to_repo=False)
     if lane == "procurement":
-        return run_procurement_pipeline(sample, out_dir, no_llm=True)
+        return run_procurement_pipeline(sample, out_dir, no_llm=True, copy_to_repo=False)
     if lane == "customs":
-        return run_customs_pipeline(sample, out_dir, no_llm=True)
+        return run_customs_pipeline(sample, out_dir, no_llm=True, copy_to_repo=False)
     raise ValueError(lane)
 
 
@@ -239,8 +248,7 @@ def _write_lane_pages(site: Path, lane: str, summary: dict[str, Any], run_dir: P
             md = (folder / "case.md").read_text(encoding="utf-8") if (folder / "case.md").exists() else ""
             # Prove synthetic provenance
             src = summary.get("ingest", {}).get("source_file") or str(LANES[lane]["sample"])
-            if "synthetic" not in Path(src).name.lower():
-                raise SystemExit(f"Case source is not synthetic: {src}")
+            src = _require_synthetic(Path(src)).name
             body = f"""
     <p class="mode">Lane: {lane} | Mode: {summary.get('mode')}</p>
     <p class="sub">Source sample: {safe_text(Path(src).name)}</p>

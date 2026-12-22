@@ -90,3 +90,76 @@ def test_refuses_nonsynthetic_filename(tmp_path, monkeypatch):
     )
     with pytest.raises(SystemExit, match="non-synthetic"):
         es.export_site(tmp_path / "bad_site")
+
+
+def test_lanes_only_point_at_synthetic_samples():
+    from src import export_static as es
+
+    data_dir = (ROOT / "data").resolve()
+    for lane, meta in es.LANES.items():
+        sample = Path(meta["sample"]).resolve()
+        assert sample.parent == data_dir, lane
+        assert sample.name.startswith("sample_") and sample.name.endswith("_synthetic.csv"), lane
+        assert sample.exists(), lane
+
+
+@pytest.mark.parametrize(
+    "bad_path",
+    [
+        ROOT / "cases" / "1999000001_SYNTHETIC" / "synthetic.csv",
+        ROOT / "cases_customs" / "CUSTIMP0001_SYNTHETIC" / "synthetic.csv",
+        ROOT / "cases_procurement" / "SYNTHUEI0001XX_SYNTHETIC" / "synthetic.csv",
+        ROOT / "runs" / "medicaid" / "synthetic.csv",
+        ROOT / "runs" / "_static_export" / "medicaid" / "badge.db",
+        ROOT / "data" / "real_claims_synthetic.csv",
+        ROOT / "data" / ".." / "cases" / "synthetic.csv",
+        ROOT / "data" / "usaspending_slice.csv",
+    ],
+)
+def test_refuses_non_synthetic_paths(tmp_path, monkeypatch, bad_path):
+    from src import export_static as es
+
+    monkeypatch.setitem(
+        es.LANES,
+        "medicaid",
+        {"title": "x", "sample": bad_path, "runner": "medicaid"},
+    )
+    with pytest.raises(SystemExit, match="non-synthetic"):
+        es.export_site(tmp_path / "bad_site")
+
+
+def test_require_synthetic_accepts_only_data_samples():
+    from src import export_static as es
+
+    for name in (
+        "sample_synthetic.csv",
+        "sample_customs_synthetic.csv",
+        "sample_procurement_synthetic.csv",
+    ):
+        assert es._require_synthetic(ROOT / "data" / name) == (ROOT / "data" / name).resolve()
+
+
+def test_export_disables_repo_case_copy(tmp_path, monkeypatch):
+    from src import export_static as es
+
+    calls = []
+
+    def fake_run(input_csv, out_dir, **kwargs):
+        calls.append(kwargs)
+        return {
+            "mode": "rules-only",
+            "providers_scanned": 0,
+            "flagged": 0,
+            "explained": 0,
+            "survivors": 0,
+            "needs_more_data": 0,
+            "survivor_rows": [],
+            "ingest": {"source_file": str(input_csv)},
+        }
+
+    monkeypatch.setattr(es, "run_medicaid_pipeline", fake_run)
+    monkeypatch.setattr(es, "run_procurement_pipeline", fake_run)
+    monkeypatch.setattr(es, "run_customs_pipeline", fake_run)
+    es.export_site(tmp_path / "site")
+    assert len(calls) == 3
+    assert all(c.get("copy_to_repo") is False for c in calls)

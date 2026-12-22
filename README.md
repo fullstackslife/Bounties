@@ -15,7 +15,7 @@ The Pages site is a **static** export of rules-only runs on `data/sample_*_synth
 | Lane | CLI | Sample |
 | --- | --- | --- |
 | 1 Medicaid / Medicare provider outliers | `--lane medicaid` | `data/sample_synthetic.csv` |
-| 2 Customs / tariff evasion patterns (manifest CSV) | `--lane customs` | `data/sample_customs_synthetic.csv` |
+| 2 Customs / manifest outlier patterns (manifest CSV) | `--lane customs` | `data/sample_customs_synthetic.csv` |
 | 3 Federal procurement outliers | `--lane procurement` | `data/sample_procurement_synthetic.csv` |
 
 Shared engine: deterministic detection first, Finder LLM (or rules-only), separate Defender LLM (or rules-only), pure-code verdict, attorney packet.
