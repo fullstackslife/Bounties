@@ -31,6 +31,7 @@ def run_medicaid_pipeline(
     serve_dashboard: bool = False,
     host: str = "127.0.0.1",
     port: int = 8000,
+    copy_to_repo: bool = True,
 ) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -61,12 +62,13 @@ def run_medicaid_pipeline(
     verdict_summary = apply_verdicts(db_path)
     print(f"[badge] verdict: {verdict_summary}")
     packet_summary = write_survivor_packets(db_path, cases_dir)
-    for path in packet_summary.get("paths") or []:
-        src = Path(path)
-        dest = repo_cases / src.name
-        if dest.exists():
-            shutil.rmtree(dest)
-        shutil.copytree(src, dest)
+    if copy_to_repo:
+        for path in packet_summary.get("paths") or []:
+            src = Path(path)
+            dest = repo_cases / src.name
+            if dest.exists():
+                shutil.rmtree(dest)
+            shutil.copytree(src, dest)
     print(f"[badge] packets: {packet_summary}")
     summary = build_run_summary(db_path, llm_mode=llm_mode)
     summary.update(
